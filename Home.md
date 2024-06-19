@@ -21,8 +21,15 @@ Or it is more clever to rollback to the out helm reversion.
 
 `helm ls -a -n {namespace}` will list all releases within a namespace, regardless of status.
 
+#### Delete the helm deployment and start from scratch
+
+> ![NOTE]
+> This is extremely not encouraged way to setup, since brand new deployment will assigned with new external IP and if HTTPS is already setup the domain binding will break and has to go through the domain setting and HTTPS setup again.
+
 To delete: helm uninstall {release} -n {namespace}
 
 When we have a clear definition of App version and know which reversion we want to go back, using `rollback` could be better solution.
+
+### Rollback to certain reversion
 
 To rollback to the previous revision and you don't know the number of the revision, use `helm rollback <release> 0` and it will do it automatically.
