@@ -30,6 +30,6 @@ To delete: helm uninstall {release} -n {namespace}
 
 When we have a clear definition of App version and know which reversion we want to go back, using `rollback` could be better solution.
 
-### Rollback to certain reversion
+#### Rollback to certain reversion
 
 To rollback to the previous revision and you don't know the number of the revision, use `helm rollback <release> 0` and it will do it automatically.
