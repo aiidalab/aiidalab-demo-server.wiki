@@ -4,3 +4,25 @@ The wiki include misc information about Azure/CSCS k8s handling and JupyterHub t
 
 - [More Azure OTP to another Phone](more-azure-otp-to-another-phone)
 - [Resource limit/request setup tips](resource-limit-request-setup-tips)
+
+## Troubleshoting
+
+### Error: UPGRADE FAILED: another operation (install/upgrade/rollback) is in progress
+
+This happened when the previous operation failed
+
+```
+Error: UPGRADE FAILED: another operation (install/upgrade/rollback) is in progress
+Error: Process completed with exit code 1.
+```
+
+I can either delete the whole helm chart deployment and run the deployment again. It will reset the reversion number to `0`.
+Or it is more clever to rollback to the out helm reversion. 
+
+`helm ls -a -n {namespace}` will list all releases within a namespace, regardless of status.
+
+To delete: helm uninstall {release} -n {namespace}
+
+When we have a clear definition of App version and know which reversion we want to go back, using `rollback` could be better solution.
+
+To rollback to the previous revision and you don't know the number of the revision, use `helm rollback <release> 0` and it will do it automatically.
