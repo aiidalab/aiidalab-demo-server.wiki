@@ -24,7 +24,7 @@ Or it is more clever to rollback to the out helm reversion.
 #### Delete the helm deployment and start from scratch
 
 > [!CAUTION]
-> This is extremely not encouraged way to setup, since brand new deployment will assigned with new external IP and if HTTPS is already setup the domain binding will break and has to go through the domain setting and HTTPS setup again.
+> This is extremely not encouraged way to setup, since brand new deployment will assigned with new external IP (I set the loadBalancerIP and should assign the same external IP but not guaranteed) and if HTTPS is already setup the domain binding will break and has to go through the domain setting and HTTPS setup again.
 
 To delete: helm uninstall {release} -n {namespace}
 
