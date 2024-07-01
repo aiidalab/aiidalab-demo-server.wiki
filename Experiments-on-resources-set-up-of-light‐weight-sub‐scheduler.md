@@ -1,0 +1,20 @@
+__This is not the final report, DONT TRUST__
+
+## Influence on web response time
+
+Rendering the web page is managed by the `jupyter-notebook` system process, which runs python code to rendering out widgets.
+The benchmark is to answer: if there are other CPU heavy process i.e. DFT calculations running on the container, how much the web response will be slowed down?
+
+
+### Container with N_cpu = 2
+
+All 2 CPUs are for dense computations with 2, 8, 16 pw.x calculations (>10 mins so I can do the check of web page loading time), BENCHMARK ME on the network response (how much is jupyter-notebook process slow down)
+
+
+### N_cpu: 2.0 -> 2.2
+
+The extra 200mb was left specifically for other IO and web rendering, check if the problem exist and is the number of QE process still matters.
+
+## QE parallelization
+ 
+Using 2.2 (or integer number of CPUs if above test makes no much difference) CPUs, running 1, 2, 4, 8 pw.x, compare the total time, see if the parallel efficiency goes linearly (it'll be a surprise if it is, should be much worst, since there are lost in switch between processes.)
