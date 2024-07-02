@@ -22,12 +22,13 @@ Using 2.2 (or integer number of CPUs if above test makes no much difference) CPU
 
 ### 1 CPU per worker
 
+```
 +----+---------+--------------+----------------------+---------+----------------+
 | ID | State   | Hostname     | Resources            | Manager | Manager Job ID |
 +----+---------+--------------+----------------------+---------+----------------+
 |  1 | RUNNING | 00ba5d5de406 | cpus 1; mem 0.50 GiB | None    | N/A            |
 +----+---------+--------------+----------------------+---------+----------------+
-
+```
 
 ## Problems (MUST BE FIXED BEFORE IN PRODUCTION)
 
