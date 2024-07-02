@@ -6,6 +6,12 @@ The progress is temporarely in https://github.com/aiidalab/aiidalab-docker-stack
 Rendering the web page is managed by the `jupyter-notebook` system process, which runs python code to rendering out widgets.
 The benchmark is to answer: if there are other CPU heavy process i.e. DFT calculations running on the container, how much the web response will be slowed down?
 
+First of all, on a 2 CPUs container, if no CPU dense processes are running:
+
+<img width="553" alt="image" src="https://github.com/aiidalab/aiidalab-demo-server/assets/8831685/d3692c29-f9ec-4c6f-9f65-f8e0859537dc">
+
+In the following test, I use a GaAs relax calculation with very dense k-mesh to keep the calculation running to ~10 mins.
+
 
 ### Container with N_cpu = 2
 
@@ -14,7 +20,16 @@ All 2 CPUs are for dense computations with 2, 8, 16 pw.x calculations (>10 mins 
 
 ### N_cpu: 2.0 -> 2.2
 
+Use 8 vCPUs on a 2.2 physical CPUs machine and using 2560MB RAM. 
+
 The extra 200mb was left specifically for other IO and web rendering, check if the problem exist and is the number of QE process still matters.
+
+<img width="553" alt="image" src="https://github.com/aiidalab/aiidalab-demo-server/assets/8831685/5ee9cf4a-1f6c-4d87-a1b6-74a2099efad7">
+
+
+### Draft conclution
+
+Not help too much, since it is impossible to allocate specific CPU slots to hyperqueue through k8s, worker with 8 CPU will use all of the idle CPU resources.
 
 ## QE parallelization
  
