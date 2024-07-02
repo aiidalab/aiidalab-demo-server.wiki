@@ -114,6 +114,8 @@ Timetrack:
 2. PWSCF        :     11.92s CPU     50.79s WALL
 ```
 
+If only 1 pw.x process running, it will use 100% usage of the CPU and then it fallback to 1 vCPU case. In my test, the time it takes is same as 1 vCPU case. 
+
 ## Problems (MUST BE FIXED BEFORE IN PRODUCTION)
 
 - [ ] The hq service terminated and restarted. (Otherwise AiiDA process stuck without clear notification) (`runOnce`?)
