@@ -20,6 +20,12 @@ The extra 200mb was left specifically for other IO and web rendering, check if t
  
 Using 2.2 (or integer number of CPUs if above test makes no much difference) CPUs, running mpirun -n -> 1, 2, 4, 8 pw.x (controlled by virtual CPUs per worker), compare the total time, see if the parallel efficiency goes linearly (it'll be a surprise if it is, should be much worst, since there are lost in switch between processes.)
 
+I use GaAs relax calculation as example:
+
+Estimated max dynamical RAM per process >     264.56 MB
+
+So the RAM usage of process is never exceed the limit of resource.
+
 ### 1 CPU per worker
 
 If I have a 2 CPUs / user container (which we plan to have for our deployment), I can run maximum 2 such jobs in parallel. 
@@ -39,10 +45,11 @@ Timetrack:
 2. PWSCF        :     35.63s CPU     39.76s WALL
 ```
 
-Simply increase RAM to 1280MB, timetrack:
+Increase RAM to 1280MB while keeping 1CPU, timetrack:
 
 ```
-
+1. PWSCF        :     35.78s CPU     40.10s WALL
+2. PWSCF        :     35.61s CPU     39.94s WALL
 ```
 
 ### 2 vCPUs worker 
