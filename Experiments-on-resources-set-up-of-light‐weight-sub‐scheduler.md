@@ -18,3 +18,8 @@ The extra 200mb was left specifically for other IO and web rendering, check if t
 ## QE parallelization
  
 Using 2.2 (or integer number of CPUs if above test makes no much difference) CPUs, running 1, 2, 4, 8 pw.x, compare the total time, see if the parallel efficiency goes linearly (it'll be a surprise if it is, should be much worst, since there are lost in switch between processes.)
+
+
+## Problems (MUST BE FIXED BEFORE IN PRODUCTION)
+
+- [ ] The hq service terminated and restarted. (Otherwise AiiDA process stuck without clear notification) (`runOnce`?)
