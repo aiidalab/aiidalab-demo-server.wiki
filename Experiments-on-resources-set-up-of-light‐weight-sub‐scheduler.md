@@ -61,6 +61,28 @@ Timetrack:
 1. PWSCF        :     30.87s CPU     45.10s WALL
 2. PWSCF        :     30.34s CPU     44.19s WALL
 ```
+
+### 4 vCPU worker
+
+```
++----+---------+--------------+----------------------+---------+----------------+
+| ID | State   | Hostname     | Resources            | Manager | Manager Job ID |
++----+---------+--------------+----------------------+---------+----------------+
+|  4 | RUNNING | 00ba5d5de406 | cpus 4; mem 2.50 GiB | None    | N/A            |
++----+---------+--------------+----------------------+---------+----------------+
+```
+
+```
+hq job run with:
+```
+#HQ --name="aiida-672" --stdout=_scheduler-stdout.txt --stderr=_scheduler-stderr.txt --time-request=43200s --time-limit=43200s --cpus=4 --resource mem=2560
+```
+
+Timetrack:
+
+```
+1. PWSCF        :     16.55s CPU     40.99s WALL
+2. PWSCF        :     16.12s CPU     40.19s WALL
 ```
 
 
