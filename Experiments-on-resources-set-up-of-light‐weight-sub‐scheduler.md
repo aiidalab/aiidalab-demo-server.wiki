@@ -18,9 +18,18 @@ The extra 200mb was left specifically for other IO and web rendering, check if t
 
 ## QE parallelization
  
-Using 2.2 (or integer number of CPUs if above test makes no much difference) CPUs, running 1, 2, 4, 8 pw.x, compare the total time, see if the parallel efficiency goes linearly (it'll be a surprise if it is, should be much worst, since there are lost in switch between processes.)
+Using 2.2 (or integer number of CPUs if above test makes no much difference) CPUs, running mpirun -n -> 1, 2, 4, 8 pw.x (controlled by virtual CPUs per worker), compare the total time, see if the parallel efficiency goes linearly (it'll be a surprise if it is, should be much worst, since there are lost in switch between processes.)
+
+### 1 CPU per worker
+
++----+---------+--------------+----------------------+---------+----------------+
+| ID | State   | Hostname     | Resources            | Manager | Manager Job ID |
++----+---------+--------------+----------------------+---------+----------------+
+|  1 | RUNNING | 00ba5d5de406 | cpus 1; mem 0.50 GiB | None    | N/A            |
++----+---------+--------------+----------------------+---------+----------------+
 
 
 ## Problems (MUST BE FIXED BEFORE IN PRODUCTION)
 
 - [ ] The hq service terminated and restarted. (Otherwise AiiDA process stuck without clear notification) (`runOnce`?)
+- [ ] Not using `--mem` for `mpirun`, since it is only valid for `srun`.
