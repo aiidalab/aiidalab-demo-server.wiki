@@ -17,6 +17,9 @@ In the following test, I use a GaAs relax calculation with very dense k-mesh to 
 
 All 2 CPUs are for dense computations with 2, 8, 16 pw.x calculations (>10 mins so I can do the check of web page loading time), BENCHMARK ME on the network response (how much is jupyter-notebook process slow down)
 
+<img width="553" alt="image" src="https://github.com/aiidalab/aiidalab-demo-server/assets/8831685/9373e024-82d3-459c-b148-1691fa69edda">
+
+
 
 ### N_cpu: 2.0 -> 2.2
 
