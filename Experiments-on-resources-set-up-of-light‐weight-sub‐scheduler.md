@@ -28,7 +28,7 @@ If I have a 2 CPUs / user container (which we plan to have for our deployment), 
 +----+---------+--------------+----------------------+---------+----------------+
 | ID | State   | Hostname     | Resources            | Manager | Manager Job ID |
 +----+---------+--------------+----------------------+---------+----------------+
-|  1 | RUNNING | 00ba5d5de406 | cpus 1; mem 0.50 GiB | None    | N/A            |
+|  1 | RUNNING | 00ba5d5de406 | cpus 1; mem 0.60 GiB | None    | N/A            |
 +----+---------+--------------+----------------------+---------+----------------+
 ```
 
@@ -72,7 +72,6 @@ Timetrack:
 +----+---------+--------------+----------------------+---------+----------------+
 ```
 
-```
 hq job run with:
 ```
 #HQ --name="aiida-672" --stdout=_scheduler-stdout.txt --stderr=_scheduler-stderr.txt --time-request=43200s --time-limit=43200s --cpus=4 --resource mem=2560
@@ -85,7 +84,22 @@ Timetrack:
 2. PWSCF        :     16.12s CPU     40.19s WALL
 ```
 
+### 8 vCPU worker 
 
+```
++----+---------+--------------+----------------------+---------+----------------+
+| ID | State   | Hostname     | Resources            | Manager | Manager Job ID |
++----+---------+--------------+----------------------+---------+----------------+
+|  5 | RUNNING | 00ba5d5de406 | cpus 8; mem 5.00 GiB | None    | N/A            |
++----+---------+--------------+----------------------+---------+----------------+
+```
+
+Timetrack:
+
+```
+1. PWSCF        :     11.71s CPU     49.48s WALL
+2. PWSCF        :     11.92s CPU     50.79s WALL
+```
 
 ## Problems (MUST BE FIXED BEFORE IN PRODUCTION)
 
