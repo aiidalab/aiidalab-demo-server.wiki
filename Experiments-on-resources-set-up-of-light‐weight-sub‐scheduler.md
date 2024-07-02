@@ -34,3 +34,4 @@ Using 2.2 (or integer number of CPUs if above test makes no much difference) CPU
 
 - [ ] The hq service terminated and restarted. (Otherwise AiiDA process stuck without clear notification) (`runOnce`?)
 - [ ] Not using `--mem` for `mpirun`, since it is only valid for `srun`.
+- [ ] Should also care about the memory allocated to container. Is 512M per CPU make sense?? 
