@@ -29,6 +29,18 @@ The extra 200mb was left specifically for other IO and web rendering, check if t
 
 <img width="553" alt="image" src="https://github.com/aiidalab/aiidalab-demo-server/assets/8831685/5ee9cf4a-1f6c-4d87-a1b6-74a2099efad7">
 
+### N_CPU: 2.5
+
+> [!NOTE]
+> This is the test missing and I think this is what we need to set.
+
+Use 2 vCPUs on a 2.5 physical CPUs allocated for the container.
+
+THe extra 500mb was for web and other IO process.
+
+![image](https://github.com/aiidalab/aiidalab-demo-server/assets/8831685/61e3ef50-421e-4044-a975-f31d2380ec8c)
+
+
 
 ### Draft conclution
 
