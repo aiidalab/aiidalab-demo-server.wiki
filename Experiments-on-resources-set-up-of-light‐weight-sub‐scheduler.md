@@ -28,15 +28,21 @@ If I have a 2 CPUs / user container (which we plan to have for our deployment), 
 +----+---------+--------------+----------------------+---------+----------------+
 | ID | State   | Hostname     | Resources            | Manager | Manager Job ID |
 +----+---------+--------------+----------------------+---------+----------------+
-|  1 | RUNNING | 00ba5d5de406 | cpus 1; mem 0.60 GiB | None    | N/A            |
+|  1 | RUNNING | 00ba5d5de406 | cpus 1; mem 0.62 GiB | None    | N/A            |
 +----+---------+--------------+----------------------+---------+----------------+
 ```
 
 Timetrack:
 
 ```
-1. PWSCF        :     48.66s CPU     54.36s WALL
-2. PWSCF        :     49.20s CPU     54.55s WALL
+1. PWSCF        :     35.51s CPU     39.48s WALL
+2. PWSCF        :     35.63s CPU     39.76s WALL
+```
+
+Simply increase RAM to 1280MB, timetrack:
+
+```
+
 ```
 
 ### 2 vCPUs worker 
@@ -105,4 +111,4 @@ Timetrack:
 
 - [ ] The hq service terminated and restarted. (Otherwise AiiDA process stuck without clear notification) (`runOnce`?)
 - [ ] Not using `--mem` for `mpirun`, since it is only valid for `srun`.
-- [ ] Should also care about the memory allocated to container. Is 512M per CPU make sense?? 
+- [ ] Should also care about the memory allocated to container (RAM matters!!!). Is 512M per CPU make sense?? 
