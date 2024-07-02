@@ -22,6 +22,8 @@ Using 2.2 (or integer number of CPUs if above test makes no much difference) CPU
 
 ### 1 CPU per worker
 
+If I have a 2 CPUs / user container (which we plan to have for our deployment), I can run maximum 2 such jobs in parallel. 
+
 ```
 +----+---------+--------------+----------------------+---------+----------------+
 | ID | State   | Hostname     | Resources            | Manager | Manager Job ID |
@@ -29,6 +31,13 @@ Using 2.2 (or integer number of CPUs if above test makes no much difference) CPU
 |  1 | RUNNING | 00ba5d5de406 | cpus 1; mem 0.50 GiB | None    | N/A            |
 +----+---------+--------------+----------------------+---------+----------------+
 ```
+
+Timetrack:
+
+```
+1. PWSCF        :     48.66s CPU     54.36s WALL
+```
+
 
 ## Problems (MUST BE FIXED BEFORE IN PRODUCTION)
 
